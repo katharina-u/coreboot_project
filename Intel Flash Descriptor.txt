@@ -1,0 +1,41 @@
+
+
+Warning caused by the MAKE command of this tutorial: https://doc.coreboot.org/tutorial/part1.html
+
+	** WARNING **
+coreboot has been built without an Intel Firmware Descriptor.
+Never write a complete coreboot.rom without an IFD to your
+board's flash chip! You can use flashrom's IFD or layout
+parameters to flash only to the BIOS region.
+
+
+----------------------------------------------------------------
+
+Information:
+
+The SPI firmware image of Intel based systems consists of various regions such as Flash Descriptor, (Management/Trusted Execution) Engine, Gigabit Ethernet, 
+BIOS/UEFI and so on. Although the SPI image can be commonly referred to as "BIOS" or "UEFI", 
+it is very important to note that it is not technically the same, as the BIOS/UEFI is only one of its regions.
+
+The Intel Flash Descriptor (FD) ... contains information such as space allocated for each region of the flash image, read-write permissions for each region, 
+reserved space for vendor-specific data, chipset configuration parameters and more. 
+The fixed size of the Flash Descriptor is 4 KB (0x1000).
+
+FD contains unter anderem:
+	* Map: Pointers to all the descriptor sections as well as the size of each.
+	* Region: Defines the offsets & sizes of all available regions which are Flash Descriptor (FD), BIOS, Management Engine (Engine), Gigabit Ethernet (GbE), 
+	Platform Data (PDR), Device Expansion 1, Secondary BIOS, CPU Microcode, Embedded Controller (EC), 
+	Device Expansion 2, Innovation Engine, 10 Gigabit Ethernet 1, 10 Gigabit Ethernet 2, Reserved 1, Reserved 2 and Platform Trust Technology (PTT).
+
+-> We could read the Intel Flash Descriptor first, figure out the sections (where they start, how big they are) and then write to only BIOS section
+
+FD can be locked or unlocked for read/write, but does not write-protect the BIOS region, BIOS region should have its own write-protection.
+
+
+
+----------------------------------------------------------------
+
+Resources about Intel Firmware Descriptor:
+
+https://mail.coreboot.org/hyperkitty/list/coreboot@coreboot.org/thread/AVC6ZET7NS7SJZNYDJO4ZZM5ANTBNYRU/
+https://www.win-raid.com/t3553f39-Guide-Unlock-Intel-Flash-Descriptor-Read-Write-Access-Permissions-for-SPI-Servicing.html

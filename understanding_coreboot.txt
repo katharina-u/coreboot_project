@@ -1,0 +1,42 @@
+Understanding coreboot images
+
+-----------------------------------------------------------------
+
+Steps how to build coreboot:
+	* https://doc.coreboot.org/tutorial/part1.html
+	* Step 3 - Build the coreboot toolchain
+	* find out processor arch (i386, Aarch64 == ARM64 or RISC-V)
+	* uname -m prints: x86_64
+	* make crossgcc-i386 CPUS=$(nproc)       # build i386 toolchain
+	* nproc outputs the number of processing units in CPU that are currently free
+	
+
+What is a payload?
+	* coreboot in itself is "only" minimal code for initializing a mainboard with peripherals. After the initialization, it jumps to a payload. 
+	* To actually do anything useful with coreboot, you need to build a payload to include into the rom. 
+	The idea behind coreboot is that it does the minimum amount possible before passing control of the machine to a payload. 
+	There are various payloads such as grub or SeaBIOS that are typically used to boot the operating system. 
+	Instead, we used coreinfo, a small demonstration payload that allows the user to look at various things such as memory and the contents of the
+	coreboot file system (CBFS) - the pieces that make up the coreboot rom.
+	* typical payload == bootloader: GRUB or SeaBIOS (used to load operating systems)
+	* which payload does a linux system usually use?
+	* run bootinfoscript -> grub2
+	* bootloader overview: http://dcjtech.info/topic/linux-bootloaders/ or https://www.coreboot.org/Payloads
+	* privacybeast uses Heads payload
+
+Components:
+BOOTLOADER, PAYLOAD/BIOS AND OPERATING SYSTEM
+	* coreboot image needs to be built with a payload (e.g. grub, SeaBIOS)
+	* coreboot hands over the control of machine to the payload, after having performed some minimal tasks
+	* the payload then loads the operating system
+	* in my tutorial (https://doc.coreboot.org/tutorial/part1.html) we did not use such a payload but a small demonstration payload called coreinfo
+	* coreinfo only shows some information about coreboot after boot
+	* what is the difference between bootloader and BIOS? Why is SeaBIOS a BIOS and grub a bootloader, but both can be included as a payload?
+	* -> only confusing wording: grub and SeaBIOS are both bootloaders
+	* bootloaders working with coreboot: grub2, SeaBIOS, FILO, Etherboot/iPXE, OpenBIOS, Open Firmware, TianoCore
+	* different bootloaders are compatible with different OSes and different file systems
+	* you can leave away the bootloader if you write the Linux kernel directly into coreboot / ROM
+	* but then you have to re-flash the BIOS in order to update the Linux kernel
+	
+
+

@@ -1,0 +1,43 @@
+13.06.21
+
+How to program a SPI chip with Raspberry Pi?
+
+* install OS, setup SSH and wifi on Pi
+* enabling SPI interface
+
+* problems connecting via SSH, solved
+* installed flashrom
+* need to levelshift to 1.8V for our chip -- can Pi do that? -- https://www.raspberrypi.org/forums/viewtopic.php?t=257219
+	-> asked own question: https://raspberrypi.stackexchange.com/questions/127390/is-there-a-workaround-to-make-the-raspberry-pi-4-output-1-8-v
+* future: maybe buy readymade level shifter to improve transmission
+* future: try connecting Pi directly to chip to get higher clock rates
+
+
+1) Use flashrom to flash a BIOS image
+* tried "flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=512" and "flashrom -p linux_spi:dev=/dev/spidev0.0" connected to oscilloscope
+* didn't recognize chip
+* oscilloscope shows nothing -> cannot see any try of flashrom to read/recognize
+* flashrom supported chips: https://www.flashrom.org/Supported_hardware
+* W25Q64FW is not listed, but W25Q64.V and W25Q64FW.W and W25Q64JW and they are all supported
+* try force reading similar chip: https://coreboot.coreboot.narkive.com/QThrX7SW/flashrom-no-eeprom-flash-device-found-on-syntax-sv266a
+* ideas:
+	- list all dev devices and check if spidev0.0 is actually there & ready
+	- connect real chip (maybe flashrom expects chip to signal its readiness and wouldn't start sending before that)
+
+Resources:
+https://www.linuxquestions.org/questions/linux-hardware-18/flashrom-eeprom-flash-device-found-852562/
+
+
+2) Use current spi flash programmer program -> convert from Arduino to Pi
+
+
+Resources:
+* https://tomvanveen.eu/flashing-bios-chip-raspberry-pi/
+* https://osboot.org/docs/install/rpi_setup.html
+
+Coreboot Distributions:
+* There are also Coreboot distributions: osboot / Libreboot
+* Libreboot doesn't allow binary blobs while osboot does
+
+Freedom issues in modern Intel hardware:
+* https://osboot.org/faq.html#intel
